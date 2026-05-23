@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Light Bearer Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Inter', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            flame: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              300: '#fdba74',
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#ea6505',
+              700: '#c2410c',
+              800: '#9a3412',
+              900: '#7c2d12',
+            },
+            ember: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            coal: {
+              950: '#0a0604',
+              900: '#120b05',
+              800: '#1c1008',
+              700: '#2a180d',
+              600: '#3d2313',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-base: #faf6f2;
+      --bg-surface: #ffffff;
+      --bg-muted: #f5ede4;
+      --text-primary: #1c1008;
+      --text-muted: #6b4f37;
+      --text-faint: #a07858;
+      --border: rgba(249, 115, 22, 0.12);
+      --nav-bg: rgba(255, 255, 255, 0.88);
+      --card-bg: #ffffff;
+      --card-border: rgba(249, 115, 22, 0.10);
+      --shadow: 0 4px 32px rgba(249, 115, 22, 0.08);
+      --orb-opacity: 0;
+    }
+
+    .dark {
+      --bg-base: #120b05;
+      --bg-surface: #1c1008;
+      --bg-muted: #2a180d;
+      --text-primary: #faf6f2;
+      --text-muted: rgba(250, 246, 242, 0.60);
+      --text-faint: rgba(250, 246, 242, 0.35);
+      --border: rgba(249, 115, 22, 0.15);
+      --nav-bg: rgba(18, 11, 5, 0.85);
+      --card-bg: #1c1008;
+      --card-border: rgba(249, 115, 22, 0.15);
+      --shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+      --orb-opacity: 1;
+    }
+
+    html {
+      transition: background-color .35s ease, color .35s ease;
+    }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+    }
+
+    body,
+    section,
+    nav,
+    footer,
+    .card {
+      transition: background-color .35s ease, border-color .35s ease, color .35s ease;
+    }
+
+    .t-primary {
+      color: var(--text-primary);
+    }
+
+    .t-muted {
+      color: var(--text-muted);
+    }
+
+    .t-faint {
+      color: var(--text-faint);
+    }
+
+    .bg-base {
+      background: var(--bg-base);
+    }
+
+    .bg-surface {
+      background: var(--bg-surface);
+    }
+
+    .bg-muted-t {
+      background: var(--bg-muted);
+    }
+
+    .sect-alt {
+      background: var(--bg-surface);
+    }
+
+    .sect-base {
+      background: var(--bg-base);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+    }
+
+    /* Nav */
+    .nav-wrap {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* Orbs */
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: var(--orb-opacity);
+      pointer-events: none;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      100% {
+        transform: translate(30px, -20px) scale(1.08);
+      }
+    }
+
+    /* Grid texture */
+    .grid-texture {
+      background-image:
+        linear-gradient(rgba(249, 115, 22, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(249, 115, 22, .05) 1px, transparent 1px);
+      background-size: 52px 52px;
+    }
+
+    /* Display font */
+    .font-display {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Flame gradient text */
+    .flame-text {
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 40%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .grad-text {
+      background: linear-gradient(135deg, #f97316 0%, var(--text-primary) 50%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .dark .grad-text {
+      background: linear-gradient(135deg, #fb923c 0%, #ffffff 50%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Flame underline */
+    .flame-line {
+      position: relative;
+      display: inline-block;
+    }
+
+    .flame-line::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #f97316, #fbbf24);
+      border-radius: 2px;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cards hover */
+    .m-card {
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .m-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 24px 56px rgba(249, 115, 22, .15);
+    }
+
+    /* Toggle */
+    .toggle-btn {
+      width: 44px;
+      height: 24px;
+      border-radius: 12px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      position: relative;
+      cursor: pointer;
+      transition: background .3s;
+    }
+
+    .toggle-btn::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #a07858;
+      transition: transform .3s, background .3s;
+    }
+
+    .dark .toggle-btn {
+      background: rgba(249, 115, 22, .15);
+      border-color: rgba(249, 115, 22, .3);
+    }
+
+    .dark .toggle-btn::after {
+      background: #f97316;
+      transform: translateX(20px);
+    }
+
+    /* Mobile menu */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease;
+    }
+
+    #mobile-menu.open {
+      max-height: 600px;
+    }
+
+    /* Stat card */
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+    }
+
+    /* Footer */
+    .footer-wrap {
+      background: #0a0604;
+      color: #faf6f2;
+    }
+
+    .footer-input {
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .10);
+      color: #fff;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color .3s;
+    }
+
+    .footer-input::placeholder {
+      color: rgba(255, 255, 255, .3);
+    }
+
+    .footer-input:focus {
+      border-color: rgba(249, 115, 22, .5);
+    }
+
+    /* Form styles */
+    .form-input {
+      width: 100%;
+      background: var(--bg-muted);
+      border: 1.5px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color .25s, box-shadow .25s;
+    }
+
+    .form-input:focus {
+      border-color: #f97316;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, .12);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-faint);
+    }
+
+    select.form-input option {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    /* Success / error toast */
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      letter-spacing: .04em;
+      font-weight: 500;
+      z-index: 9999;
+      transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), opacity .3s;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    #toast.success {
+      background: #f97316;
+      color: #fff;
+    }
+
+    #toast.error {
+      background: #ef4444;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <!-- ══ TOAST ══ -->
+  <div id="toast"></div>
+
+  <!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+  <nav class="nav-wrap fixed top-0 inset-x-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div
+          class="w-9 h-9 rounded-full bg-gradient-to-br from-flame-400 to-flame-600 flex items-center justify-center shadow-lg shadow-flame-500/30 flex-shrink-0">
+          <i class="fa-solid fa-fire text-white text-sm"></i>
+        </div>
+        <span class="font-display text-lg font-bold tracking-wide t-primary">
+          THE LIGHT BEARER <span class="text-flame-500">NETWORK</span>
+        </span>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <li><a href="#home" class="t-muted hover:text-flame-500 transition-colors">Home</a></li>
+        <li><a href="#about" class="t-muted hover:text-flame-500 transition-colors">About</a></li>
+        <li><a href="#ministries" class="t-muted hover:text-flame-500 transition-colors">Ministries</a></li>
+        <li><a href="#expect" class="t-muted hover:text-flame-500 transition-colors">What to Expect</a></li>
+        <li><a href="#attend" class="t-muted hover:text-flame-500 transition-colors">Attend</a></li>
+        <li><a href="#contact" class="t-muted hover:text-flame-500 transition-colors">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-sun text-flame-500 text-xs"></i>
+          <button id="theme-toggle" class="toggle-btn" aria-label="Toggle dark mode"></button>
+          <i class="fa-solid fa-moon t-faint text-xs"></i>
+        </div>
+        <a href="#attend"
+          class="hidden md:inline-flex items-center gap-2 bg-flame-500 hover:bg-flame-600 text-white font-display font-semibold text-sm px-5 py-2 rounded-full transition-colors shadow-lg shadow-flame-500/25 tracking-wide">
+          <i class="fa-solid fa-calendar-check"></i> Register Now
+        </a>
+        <button id="hamburger" class="md:hidden w-9 h-9 flex items-center justify-center t-primary">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="md:hidden sect-alt border-t" style="border-color:var(--border)">
+      <ul class="flex flex-col px-5 py-4 gap-4 text-sm font-medium">
+        <li><a href="#home" class="t-muted hover:text-flame-500 transition-colors">Home</a></li>
+        <li><a href="#about" class="t-muted hover:text-flame-500 transition-colors">About</a></li>
+        <li><a href="#ministries" class="t-muted hover:text-flame-500 transition-colors">Ministries</a></li>
+        <li><a href="#expect" class="t-muted hover:text-flame-500 transition-colors">What to Expect</a></li>
+        <li><a href="#attend" class="t-muted hover:text-flame-500 transition-colors">Attend a Program</a></li>
+        <li><a href="#contact" class="t-muted hover:text-flame-500 transition-colors">Contact</a></li>
+        <li>
+          <a href="#attend"
+            class="inline-flex items-center gap-2 bg-flame-500 text-white font-display font-semibold px-5 py-2 rounded-full transition-colors tracking-wide">
+            <i class="fa-solid fa-calendar-check"></i> Register Now
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+  <section id="home" class="sect-base relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+    <div class="glow-orb w-[520px] h-[520px] bg-flame-500/20 top-0 -left-52"></div>
+    <div class="glow-orb w-[380px] h-[380px] bg-ember-500/15 bottom-0 right-0" style="animation-delay:-5s"></div>
+    <!-- <div class="grid-texture absolute inset-0 pointer-events-none"></div> -->
+
+    <div class="relative z-10 max-w-5xl mx-auto px-6 text-center py-20">
+      
+
+      <h1
+        class="text-orange-600 font-display text-5xl sm:text-6xl md:text-[76px] font-bold leading-[1.02] tracking-tight mb-7">
+        Setting a Generation<br>On Fire for Jesus
+      </h1>
+
+      <p class="t-muted max-w-2xl mx-auto text-lg leading-relaxed mb-10">
+        Light Bearer Network is dedicated to igniting a burning generation for God — equipping leaders to passionately
+        pursue their faith and transform every sphere of life with divine purpose.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-20">
+        <a href="#attend"
+          class="inline-flex items-center gap-2 bg-flame-500 hover:bg-flame-600 text-white font-display font-semibold px-8 py-3.5 rounded-full transition-colors shadow-xl shadow-flame-500/30 tracking-wide">
+          <i class="fa-solid fa-calendar-check"></i> Attend a Program
+        </a>
+        <a href="#about"
+          class="inline-flex items-center gap-2 border t-primary font-semibold px-8 py-3.5 rounded-full hover:border-flame-500 transition-colors"
+          style="border-color:var(--border)">
+          <i class="fa-solid fa-circle-play text-flame-500"></i> Our Story
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="stat-card rounded-2xl p-6">
+          <div class="text-3xl font-display font-bold text-flame-500" data-count="30" data-suffix="+">0</div>
+          <div class="t-faint text-xs mt-1 font-medium">Nations Reached</div>
+        </div>
+        <div class="stat-card rounded-2xl p-6">
+          <div class="text-3xl font-display font-bold text-flame-500" data-count="5" data-suffix="K+">0</div>
+          <div class="t-faint text-xs mt-1 font-medium">Souls Saved</div>
+        </div>
+        <div class="stat-card rounded-2xl p-6">
+          <div class="text-3xl font-display font-bold text-flame-500" data-count="2" data-suffix="K+">0</div>
+          <div class="t-faint text-xs mt-1 font-medium">Volunteers</div>
+        </div>
+        <div class="stat-card rounded-2xl p-6">
+          <div class="text-3xl font-display font-bold text-flame-500" data-count="10" data-suffix="K+">0</div>
+          <div class="t-faint text-xs mt-1 font-medium">People on Fire</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+     ABOUT
+══════════════════════════════════════ -->
+  <section id="about" class="sect-alt py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div class="reveal">
+          <p class="text-flame-500 font-display font-semibold text-xs tracking-widest uppercase mb-4">
+            <i class="fa-solid fa-dove mr-2"></i>Vision &amp; Mission
+          </p>
+          <h2 class="t-primary font-display text-4xl md:text-5xl font-bold leading-tight mb-6">
+            Fueling Purpose,<br>
+            <span class="flame-line text-flame-500">Shaping Leaders</span>
+          </h2>
+          <p class="t-muted leading-relaxed mb-8">
+            Light Bearer Network is a global movement raising a passionate generation empowered to influence nations
+            with the fire and truth of Jesus. We are grounded in Scripture and ablaze with the power of the Holy Ghost.
+          </p>
+          <ul class="space-y-5">
+            <li class="flex items-start gap-4">
+              <div
+                class="mt-0.5 w-8 h-8 rounded-xl bg-flame-500/10 border border-flame-500/20 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-book-open text-flame-500 text-xs"></i>
+              </div>
+              <div>
+                <div class="t-primary font-semibold text-sm mb-0.5">Rooted in the Word &amp; Fire</div>
+                <div class="t-faint text-xs leading-relaxed">Grounded in Scripture and ablaze with the power of the Holy
+                  Ghost.</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div
+                class="mt-0.5 w-8 h-8 rounded-xl bg-flame-500/10 border border-flame-500/20 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-person-praying text-flame-500 text-xs"></i>
+              </div>
+              <div>
+                <div class="t-primary font-semibold text-sm mb-0.5">Rugged in Spirit</div>
+                <div class="t-faint text-xs leading-relaxed">Through prayer, fasting, and tarrying we cultivate
+                  discipline, purity, and supernatural boldness.</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div
+                class="mt-0.5 w-8 h-8 rounded-xl bg-flame-500/10 border border-flame-500/20 flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-bullseye text-flame-500 text-xs"></i>
+              </div>
+              <div>
+                <div class="t-primary font-semibold text-sm mb-0.5">Driven by Purpose</div>
+                <div class="t-faint text-xs leading-relaxed">With a heart for evangelism, excellence, and revival, we
+                  pursue kingdom impact with passion and power.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="reveal grid grid-cols-2 gap-4">
+          <div class="card rounded-2xl h-48 flex flex-col items-center justify-center gap-3">
+            <i class="fa-solid fa-hands-praying text-5xl text-flame-500 opacity-50"></i>
+            <span class="t-faint text-xs font-semibold tracking-wide">Prayer</span>
+          </div>
+          <div class="card rounded-2xl h-48 flex flex-col items-center justify-center gap-3"
+            style="border-color:rgba(249,115,22,0.25)">
+            <i class="fa-solid fa-fire-flame-curved text-5xl text-flame-500 opacity-70"></i>
+            <span class="t-faint text-xs font-semibold tracking-wide">Revival Fire</span>
+          </div>
+          <div class="card rounded-2xl h-48 flex flex-col items-center justify-center gap-3"
+            style="border-color:rgba(249,115,22,0.25)">
+            <i class="fa-solid fa-users text-5xl text-flame-500 opacity-70"></i>
+            <span class="t-faint text-xs font-semibold tracking-wide">Community</span>
+          </div>
+          <div class="card rounded-2xl h-48 flex flex-col items-center justify-center gap-3">
+            <i class="fa-solid fa-globe text-5xl text-flame-500 opacity-50"></i>
+            <span class="t-faint text-xs font-semibold tracking-wide">Global Reach</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+     MINISTRIES
+══════════════════════════════════════ -->
+  <section id="ministries" class="sect-base py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 reveal">
+        <p class="text-flame-500 font-display font-semibold text-xs tracking-widest uppercase mb-3">
+          <i class="fa-solid fa-church mr-2"></i>Our Ministries
+        </p>
+        <h2 class="t-primary font-display text-4xl md:text-5xl font-bold mb-4">
+          Overflowing Impact,<br>Expanding Vision
+        </h2>
+        <p class="t-muted max-w-xl mx-auto text-base leading-relaxed">
+          Each ministry carries the same fire, passion, and mandate to raise a burning generation and expand the kingdom
+          across every sphere.
+        </p>
+      </div>
+      <div id="ministry-cards" class="grid md:grid-cols-3 gap-8"></div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+     WHAT TO EXPECT
+══════════════════════════════════════ -->
+  <section id="expect" class="sect-alt py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 reveal">
+        <p class="text-flame-500 font-display font-semibold text-xs tracking-widest uppercase mb-3">
+          <i class="fa-solid fa-eye mr-2"></i>What To Expect
+        </p>
+        <h2 class="t-primary font-display text-4xl md:text-5xl font-bold mb-4">
+          Experience God's Presence,<br>Power, Word, and Fire
+        </h2>
+      </div>
+      <div id="expect-cards" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+     ATTEND A PROGRAM
+══════════════════════════════════════ -->
+  <section id="attend" class="sect-base py-24 relative overflow-hidden">
+    <div class="glow-orb w-[400px] h-[400px] bg-flame-500/15 top-0 right-0" style="animation-delay:-3s"></div>
+    <div class="grid-texture absolute inset-0 pointer-events-none opacity-50"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="text-center mb-14 reveal">
+        <p class="text-flame-500 font-display font-semibold text-xs tracking-widest uppercase mb-3">
+          <i class="fa-solid fa-ticket mr-2"></i>Attend a Program
+        </p>
+        <h2 class="t-primary font-display text-4xl md:text-5xl font-bold mb-4">
+          Secure Your Spot at the<br><span class="flame-text">Next Conference</span>
+        </h2>
+        <p class="t-muted max-w-xl mx-auto text-base leading-relaxed">
+          Choose your conference and register your place. Come ready to encounter God, be equipped, and be set ablaze.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-10 items-start">
+
+        <!-- Conference cards -->
+        <div class="lg:col-span-2 space-y-4 reveal">
+          <div id="conf-card-1" onclick="selectConference('Immersion in the Holy Ghost')"
+            class="conf-card card rounded-2xl p-5 cursor-pointer transition-all hover:border-flame-500/50 relative overflow-hidden"
+            style="border-left: 3px solid #3B82F6;">
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                style="background:rgba(59,130,246,0.12)">
+                <i class="fa-solid fa-water text-xl" style="color:#3B82F6"></i>
+              </div>
+              <div>
+                <div class="t-primary font-display font-semibold text-sm">Immersion in the Holy Ghost</div>
+                <div class="t-faint text-xs mt-0.5">Deep encounters with the Spirit of God</div>
+              </div>
+              <i class="fa-solid fa-check-circle ml-auto text-flame-500 opacity-0 conf-check" id="check-1"></i>
+            </div>
+          </div>
+
+          <div id="conf-card-2" onclick="selectConference('Stand Out Conference')"
+            class="conf-card card rounded-2xl p-5 cursor-pointer transition-all hover:border-flame-500/50 relative overflow-hidden"
+            style="border-left: 3px solid #EF4444;">
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                style="background:rgba(239,68,68,0.12)">
+                <i class="fa-solid fa-flag text-xl" style="color:#EF4444"></i>
+              </div>
+              <div>
+                <div class="t-primary font-display font-semibold text-sm">Stand Out Conference</div>
+                <div class="t-faint text-xs mt-0.5">Bold. Distinct. Unashamed.</div>
+              </div>
+              <i class="fa-solid fa-check-circle ml-auto text-flame-500 opacity-0 conf-check" id="check-2"></i>
+            </div>
+          </div>
+
+          <div id="conf-card-3" onclick="selectConference('Illumination Conference')"
+            class="conf-card card rounded-2xl p-5 cursor-pointer transition-all hover:border-flame-500/50 relative overflow-hidden"
+            style="border-left: 3px solid #F59E0B;">
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                style="background:rgba(245,158,11,0.12)">
+                <i class="fa-solid fa-lightbulb text-xl" style="color:#F59E0B"></i>
+              </div>
+              <div>
+                <div class="t-primary font-display font-semibold text-sm">Illumination Conference</div>
+                <div class="t-faint text-xs mt-0.5">Revelation. Clarity. Purpose.</div>
+              </div>
+              <i class="fa-solid fa-check-circle ml-auto text-flame-500 opacity-0 conf-check" id="check-3"></i>
+            </div>
+          </div>
+
+          <!-- Info box -->
+          <div class="card rounded-2xl p-5 mt-6" style="border-color:rgba(249,115,22,0.2)">
+            <div class="flex items-center gap-2 mb-3">
+              <i class="fa-solid fa-circle-info text-flame-500 text-sm"></i>
+              <span class="font-display font-semibold t-primary text-sm">What to Bring</span>
+            </div>
+            <ul class="space-y-2">
+              <li class="flex items-center gap-2 t-faint text-xs"><i
+                  class="fa-solid fa-check text-flame-500 text-[10px]"></i> Open heart &amp; Bible</li>
+              <li class="flex items-center gap-2 t-faint text-xs"><i
+                  class="fa-solid fa-check text-flame-500 text-[10px]"></i> Notepad or journal</li>
+              <li class="flex items-center gap-2 t-faint text-xs"><i
+                  class="fa-solid fa-check text-flame-500 text-[10px]"></i> Hunger for God</li>
+              <li class="flex items-center gap-2 t-faint text-xs"><i
+                  class="fa-solid fa-check text-flame-500 text-[10px]"></i> Fellow believers</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Registration Form -->
+        <div class="lg:col-span-3 reveal">
+          <div class="card rounded-3xl p-8 md:p-10 relative overflow-hidden">
+            <div
+              class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-flame-400 via-flame-500 to-ember-500 rounded-t-3xl">
+            </div>
+
+            <div class="mb-7">
+              <h3 class="font-display text-2xl font-bold t-primary mb-1">Register to Attend</h3>
+              <p class="t-muted text-sm">Fill out the form below — we'll be in touch with details via WhatsApp.</p>
+            </div>
+
+            <div id="register-form" class="space-y-5">
+
+              <!-- Conference selector -->
+              <div>
+                <label class="block text-xs font-display font-semibold t-muted uppercase tracking-widest mb-2">
+                  <i class="fa-solid fa-calendar-days mr-1 text-flame-500"></i> Select Conference *
+                </label>
+                <select id="f-conference" class="form-input">
+                  <option value="">— Choose a conference —</option>
+                  <option value="Immersion in the Holy Ghost">Immersion in the Holy Ghost</option>
+                  <option value="Stand Out Conference">Stand Out Conference</option>
+                  <option value="Illumination Conference">Illumination Conference</option>
+                </select>
+              </div>
+
+              <!-- Name + WhatsApp row -->
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-display font-semibold t-muted uppercase tracking-widest mb-2">
+                    <i class="fa-solid fa-user mr-1 text-flame-500"></i> Full Name *
+                  </label>
+                  <input id="f-name" type="text" class="form-input" placeholder="Your full name" />
+                </div>
+                <div>
+                  <label class="block text-xs font-display font-semibold t-muted uppercase tracking-widest mb-2">
+                    <i class="fa-brands fa-whatsapp mr-1 text-flame-500"></i> WhatsApp Number *
+                  </label>
+                  <input id="f-whatsapp" type="tel" class="form-input" placeholder="+234 800 000 0000" />
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div>
+                <label class="block text-xs font-display font-semibold t-muted uppercase tracking-widest mb-2">
+                  <i class="fa-solid fa-envelope mr-1 text-flame-500"></i> Email Address *
+                </label>
+                <input id="f-email" type="email" class="form-input" placeholder="your@email.com" />
+              </div>
+
+              <!-- Expectation -->
+              <div>
+                <label class="block text-xs font-display font-semibold t-muted uppercase tracking-widest mb-2">
+                  <i class="fa-solid fa-fire-flame-curved mr-1 text-flame-500"></i> What are you expecting from God?
+                </label>
+                <textarea id="f-expectation" class="form-input resize-none" rows="4"
+                  placeholder="Share what you believe God will do for you at this conference..."></textarea>
+              </div>
+
+              <!-- Submit -->
+              <button onclick="submitForm()" id="submit-btn"
+                class="w-full bg-flame-500 hover:bg-flame-600 text-white font-display font-semibold tracking-wide py-4 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-flame-500/25 text-base">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Register Now — I'm Ready!</span>
+              </button>
+
+              <p class="text-center t-faint text-xs">
+                <i class="fa-solid fa-lock text-xs mr-1"></i>
+                Your information is safe and will only be used to communicate event details.
+              </p>
+            </div>
+
+            <!-- Success state (hidden) -->
+            <div id="success-state" class="hidden text-center py-8">
+              <div
+                class="w-16 h-16 rounded-full bg-flame-500/15 border border-flame-500/30 flex items-center justify-center mx-auto mb-5">
+                <i class="fa-solid fa-circle-check text-flame-500 text-3xl"></i>
+              </div>
+              <h3 class="font-display text-2xl font-bold t-primary mb-2">You're Registered!</h3>
+              <p class="t-muted text-sm mb-6">We've received your registration. Expect a WhatsApp message from us with
+                all the details. Come ready to encounter God!</p>
+              <button onclick="resetForm()"
+                class="inline-flex items-center gap-2 bg-flame-500/10 border border-flame-500/30 text-flame-500 font-display font-semibold px-6 py-2.5 rounded-full text-sm hover:bg-flame-500/20 transition-colors">
+                <i class="fa-solid fa-plus"></i> Register for Another
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+     CTA BANNER
+══════════════════════════════════════ -->
+  <section class="sect-alt py-20">
+    <div class="max-w-4xl mx-auto px-6 reveal">
+      <div class="card relative rounded-3xl overflow-hidden p-12 text-center">
+        <div
+          class="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-1 bg-gradient-to-r from-transparent via-flame-400 to-transparent rounded-full">
+        </div>
+        <div
+          class="w-16 h-16 rounded-full bg-flame-500/10 border border-flame-500/30 flex items-center justify-center mx-auto mb-6">
+          <i class="fa-solid fa-fire-flame-curved text-flame-500 text-2xl"></i>
+        </div>
+        <h2 class="t-primary font-display text-3xl md:text-4xl font-bold mb-4">Ready to Carry the Light?</h2>
+        <p class="t-muted max-w-lg mx-auto mb-8 leading-relaxed">
+          Join the Light Bearer Network and be part of a generation igniting revival across nations. Your destiny
+          awaits.
+        </p>
+        <a href="#attend"
+          class="inline-flex items-center gap-2 bg-flame-500 hover:bg-flame-600 text-white font-display font-semibold px-10 py-4 rounded-full transition-colors shadow-xl shadow-flame-500/25 tracking-wide">
+          <i class="fa-solid fa-bolt"></i> Join Us Today
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+  <footer id="contact" class="footer-wrap pt-20 pb-8">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-12 mb-14">
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <div
+              class="w-9 h-9 rounded-full bg-gradient-to-br from-flame-400 to-flame-600 flex items-center justify-center">
+              <i class="fa-solid fa-fire text-white text-sm"></i>
+            </div>
+            <span class="font-display font-bold text-lg">THE LIGHT BEARER <span
+                class="text-flame-400">NETWORK</span></span>
+          </div>
+          <p class="text-white/50 text-sm leading-relaxed mb-6">
+            Raising a burning generation of passionate leaders, empowering them to impact the world for God.
+          </p>
+          <div class="flex gap-3">
+            <a href="#"
+              class="w-9 h-9 rounded-full bg-white/5 hover:bg-flame-500/20 flex items-center justify-center transition-colors text-white/60 hover:text-flame-400">
+              <i class="fa-brands fa-facebook-f text-sm"></i>
+            </a>
+            <a href="#"
+              class="w-9 h-9 rounded-full bg-white/5 hover:bg-flame-500/20 flex items-center justify-center transition-colors text-white/60 hover:text-flame-400">
+              <i class="fa-brands fa-x-twitter text-sm"></i>
+            </a>
+            <a href="#"
+              class="w-9 h-9 rounded-full bg-white/5 hover:bg-flame-500/20 flex items-center justify-center transition-colors text-white/60 hover:text-flame-400">
+              <i class="fa-brands fa-instagram text-sm"></i>
+            </a>
+            <a href="#"
+              class="w-9 h-9 rounded-full bg-white/5 hover:bg-flame-500/20 flex items-center justify-center transition-colors text-white/60 hover:text-flame-400">
+              <i class="fa-brands fa-youtube text-sm"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-display font-semibold text-xs tracking-widest uppercase text-flame-400 mb-5">Quick Links</h4>
+          <ul class="space-y-3 text-sm text-white/50">
+            <li><a href="#home" class="hover:text-flame-400 transition-colors flex items-center gap-2"><i
+                  class="fa-solid fa-angle-right text-xs text-flame-500/50"></i> Home</a></li>
+            <li><a href="#about" class="hover:text-flame-400 transition-colors flex items-center gap-2"><i
+                  class="fa-solid fa-angle-right text-xs text-flame-500/50"></i> About Us</a></li>
+            <li><a href="#ministries" class="hover:text-flame-400 transition-colors flex items-center gap-2"><i
+                  class="fa-solid fa-angle-right text-xs text-flame-500/50"></i> Ministries</a></li>
+            <li><a href="#expect" class="hover:text-flame-400 transition-colors flex items-center gap-2"><i
+                  class="fa-solid fa-angle-right text-xs text-flame-500/50"></i> What to Expect</a></li>
+            <li><a href="#attend" class="hover:text-flame-400 transition-colors flex items-center gap-2"><i
+                  class="fa-solid fa-angle-right text-xs text-flame-500/50"></i> Attend a Program</a></li>
+            <li><a href="#contact" class="hover:text-flame-400 transition-colors flex items-center gap-2"><i
+                  class="fa-solid fa-angle-right text-xs text-flame-500/50"></i> Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-semibold text-xs tracking-widest uppercase text-flame-400 mb-5">Get In Touch</h4>
+          <ul class="space-y-3 text-sm text-white/50 mb-7">
+            <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-flame-400 w-4"></i>
+              info@lightbearernetwork.org</li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-flame-400 w-4"></i> +234 800 000 0000
+            </li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-flame-400 w-4"></i> Lagos,
+              Nigeria</li>
+          </ul>
+          <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+            <p class="text-xs font-display font-semibold text-white/60 mb-3 tracking-wide">Subscribe to our newsletter
+            </p>
+            <div class="flex gap-2">
+              <input type="email" placeholder="Your email address" class="footer-input flex-1" />
+              <button
+                class="bg-flame-500 hover:bg-flame-600 text-white font-bold px-4 py-2 rounded-lg text-sm transition-colors">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="border-t border-white/5 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/30">
+        <span>&copy; 2025 The Light Bearer Network. All rights reserved.</span>
+        <span>Built with <i class="fa-solid fa-heart text-flame-400 mx-1"></i> for the Kingdom</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+  <script>
+    const API = 'http://localhost:5050/api';
+
+    /* ── Ministry data ── */
+    const ministries = [
+      {
+        name: "Immersion in the Holy Ghost",
+        tagline: "Deep encounters with the Spirit of God",
+        description: "A sacred gathering for believers hungry for a deeper encounter with the Holy Spirit. Through extended worship, prayer, and the Word, participants are immersed — baptised afresh in fire and power — emerging transformed and ablaze for His glory.",
+        icon: "fa-solid fa-water",
+        badge: "Encounter",
+        accent: "#3B82F6",
+        accentBg: "rgba(59,130,246,0.08)",
+        accentBorder: "rgba(59,130,246,0.20)",
+        highlights: ["Extended Worship", "Prayer Immersion", "Holy Spirit Encounters"],
+      },
+      {
+        name: "Stand Out Conference",
+        tagline: "Bold. Distinct. Unashamed.",
+        description: "A rallying call for believers to refuse conformity and rise as a distinct, bold, and unashamed generation. This conference equips young leaders with the tools, fire, and conviction to stand for truth in a world that demands silence.",
+        icon: "fa-solid fa-flag",
+        badge: "Leadership",
+        accent: "#EF4444",
+        accentBg: "rgba(239,68,68,0.08)",
+        accentBorder: "rgba(239,68,68,0.20)",
+        highlights: ["Kingdom Identity", "Cultural Influence", "Bold Leadership"],
+      },
+      {
+        name: "Illumination Conference",
+        tagline: "Revelation. Clarity. Purpose.",
+        description: "A gathering of minds and hearts seeking divine revelation and clarity. Through anointed teaching, prophetic ministry, and deep study of the Word, participants receive fresh illumination — their purpose unveiled, their vision sharpened.",
+        icon: "fa-solid fa-lightbulb",
+        badge: "Revelation",
+        accent: "#F59E0B",
+        accentBg: "rgba(245,158,11,0.08)",
+        accentBorder: "rgba(245,158,11,0.25)",
+        highlights: ["Prophetic Teaching", "Vision Clarity", "Word of God"],
+      },
+    ];
+
+    const expectations = [
+      { num: "01", icon: "fa-solid fa-music", title: "Passionate Worship", desc: "Vibrant worship that ignites your spirit and releases God's fire.", accent: "#A855F7", accentBg: "rgba(168,85,247,0.08)" },
+      { num: "02", icon: "fa-solid fa-book-bible", title: "Bible Study", desc: "In-depth studies that reveal fresh insights from God's Word.", accent: "#3B82F6", accentBg: "rgba(59,130,246,0.08)" },
+      { num: "03", icon: "fa-solid fa-hands-praying", title: "Intensive Prayer", desc: "Prayer sessions that spark revival and release divine fire.", accent: "#10B981", accentBg: "rgba(16,185,129,0.08)" },
+      { num: "04", icon: "fa-solid fa-fire-flame-curved", title: "Release of Fire", desc: "Encounter God's fire — igniting passion and empowering service.", accent: "#f97316", accentBg: "rgba(249,115,22,0.08)" },
+    ];
+
+    function renderMinistries() {
+      document.getElementById('ministry-cards').innerHTML = ministries.map(m => `
+    <div class="m-card card rounded-3xl overflow-hidden reveal" style="border-color:${m.accentBorder};">
+      <div style="height:3px;background:${m.accent};opacity:0.6;"></div>
+      <div class="p-8">
+        <div class="flex items-center justify-between mb-6">
+          <span class="text-xs font-display font-semibold tracking-widest uppercase t-faint">${m.badge}</span>
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:${m.accentBg};">
+            <i class="${m.icon} text-xl" style="color:${m.accent};"></i>
+          </div>
+        </div>
+        <h3 class="t-primary font-display text-xl font-bold mb-2 leading-tight">${m.name}</h3>
+        <p class="text-xs font-semibold mb-4" style="color:${m.accent};">${m.tagline}</p>
+        <p class="t-muted text-sm leading-relaxed mb-6">${m.description}</p>
+        <ul class="space-y-2 mb-7">
+          ${m.highlights.map(h => `
+            <li class="flex items-center gap-2 t-faint text-xs">
+              <i class="fa-solid fa-check text-flame-500 text-[10px]"></i> ${h}
+            </li>`).join('')}
+        </ul>
+        <a href="#attend" onclick="selectConference('${m.name}')" class="inline-flex items-center gap-2 text-sm font-display font-semibold transition-all hover:gap-3" style="color:${m.accent};">
+          Register Now <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+    </div>
+  `).join('');
+    }
+
+    function renderExpectations() {
+      document.getElementById('expect-cards').innerHTML = expectations.map(e => `
+    <div class="card rounded-2xl p-7 hover:border-flame-500/30 transition-colors reveal">
+      <div class="text-5xl font-display font-bold t-faint mb-4 leading-none opacity-25">${e.num}</div>
+      <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background:${e.accentBg};">
+        <i class="${e.icon} text-lg" style="color:${e.accent};"></i>
+      </div>
+      <h4 class="t-primary font-display font-bold mb-2">${e.title}</h4>
+      <p class="t-muted text-sm leading-relaxed">${e.desc}</p>
+    </div>
+  `).join('');
+    }
+
+    /* ── Conference selection ── */
+    function selectConference(name) {
+      const sel = document.getElementById('f-conference');
+      sel.value = name;
+      // Visual feedback on conf cards
+      document.querySelectorAll('.conf-check').forEach(el => el.style.opacity = '0');
+      document.querySelectorAll('.conf-card').forEach(el => el.style.outline = 'none');
+      const map = {
+        'Immersion in the Holy Ghost': '1',
+        'Stand Out Conference': '2',
+        'Illumination Conference': '3',
+      };
+      const idx = map[name];
+      if (idx) {
+        document.getElementById('check-' + idx).style.opacity = '1';
+        document.getElementById('conf-card-' + idx).style.outline = '2px solid #f97316';
+        document.getElementById('conf-card-' + idx).style.outlineOffset = '2px';
+      }
+      document.getElementById('f-conference').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ── Form submission ── */
+    async function submitForm() {
+      const conference = document.getElementById('f-conference').value.trim();
+      const name = document.getElementById('f-name').value.trim();
+      const whatsapp = document.getElementById('f-whatsapp').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const expectation = document.getElementById('f-expectation').value.trim();
+
+      if (!conference || !name || !whatsapp || !email) {
+        showToast('Please fill in all required fields.', 'error');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('Please enter a valid email address.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Registering...';
+
+      try {
+        const res = await fetch(API + '/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ conference, name, whatsapp, email, expectation })
+        });
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('register-form').classList.add('hidden');
+          document.getElementById('success-state').classList.remove('hidden');
+          showToast('Registration successful! Welcome to the fire! 🔥', 'success');
+        } else {
+          throw new Error(data.error || 'Registration failed');
+        }
+      } catch (err) {
+        showToast('Could not connect to server. Please try again.', 'error');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>Register Now — I\'m Ready!</span>';
+      }
+    }
+
+    function resetForm() {
+      document.getElementById('f-conference').value = '';
+      document.getElementById('f-name').value = '';
+      document.getElementById('f-whatsapp').value = '';
+      document.getElementById('f-email').value = '';
+      document.getElementById('f-expectation').value = '';
+      document.querySelectorAll('.conf-check').forEach(el => el.style.opacity = '0');
+      document.querySelectorAll('.conf-card').forEach(el => { el.style.outline = 'none'; });
+      document.getElementById('register-form').classList.remove('hidden');
+      document.getElementById('success-state').classList.add('hidden');
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Register Now — I\'m Ready!</span>';
+    }
+
+    /* ── Toast ── */
+    function showToast(msg, type) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'show ' + type;
+      setTimeout(() => { t.className = type; }, 3500);
+    }
+
+    /* ── Theme toggle ── */
+    const html = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    function setTheme(isDark) {
+      isDark ? html.classList.add('dark') : html.classList.remove('dark');
+      localStorage.setItem('lbn-theme', isDark ? 'dark' : 'light');
+    }
+    toggle.addEventListener('click', () => setTheme(!html.classList.contains('dark')));
+    const saved = localStorage.getItem('lbn-theme');
+    setTheme(saved === 'light' ? false : true);
+
+    /* ── Mobile menu ── */
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    });
+    document.querySelectorAll('#mobile-menu a').forEach(a =>
+      a.addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open'))
+    );
+
+    /* ── Scroll reveal ── */
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.1 });
+    function observeReveal() {
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    }
+
+    /* ── Counter animation ── */
+    function animateCounters() {
+      document.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseInt(el.dataset.count);
+        const suffix = el.dataset.suffix || '+';
+        let current = 0;
+        const inc = target / 45;
+        const interval = setInterval(() => {
+          current = Math.min(current + inc, target);
+          el.textContent = Math.floor(current) + suffix;
+          if (current >= target) clearInterval(interval);
+        }, 35);
+      });
+    }
+
+    /* ── Sticky nav ── */
+    window.addEventListener('scroll', () => {
+      document.querySelector('nav').style.boxShadow = window.scrollY > 20 ? 'var(--shadow)' : 'none';
+    });
+
+    /* ── Conference card click syncs dropdown ── */
+    document.getElementById('f-conference').addEventListener('change', e => {
+      if (e.target.value) selectConference(e.target.value);
+    });
+
+    /* ── Init ── */
+    renderMinistries();
+    renderExpectations();
+    observeReveal();
+
+    const statGrid = document.querySelector('[data-count]')?.closest('.grid');
+    if (statGrid) {
+      new IntersectionObserver((entries, obs) => {
+        if (entries[0].isIntersecting) { animateCounters(); obs.disconnect(); }
+      }, { threshold: 0.3 }).observe(statGrid);
+    }
+  </script>
+</body>
+
+</html>
